@@ -54,7 +54,7 @@
     "react-native": "0.76.9",
     "react-native-gesture-handler": "~2.20.0",
     "react-native-maps": "1.18.0",
-    "react-native-qrcode-svg": "^6.3.54",
+    "react-native-qrcode-svg": "^6.3.56",
     "react-native-razorpay": "^2.3.1",
     "react-native-reanimated": "~3.16.0",
     "react-native-safe-area-context": "4.12.0",
@@ -68,7 +68,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.13",
     "@types/jest": "^29.5.14",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/react": "~18.3.0",
     "eslint": "^8.57.0",
     "eslint-config-expo": "~8.0.0",
