@@ -221,24 +221,79 @@
   window.DetourLeads = Object.freeze({ submit: submitLead });
 
   var bookingForm = document.getElementById('booking-form');
-  if (bookingForm) bookingForm.addEventListener('submit', async function (event) {
-    event.preventDefault();
-    if (!bookingForm.reportValidity()) return;
-    var button = document.getElementById('booking-submit');
-    if (button) { button.setAttribute('disabled', ''); button.setAttribute('aria-busy', 'true'); }
-    var priorFailure = document.getElementById('booking-error');
-    if (priorFailure) priorFailure.classList.remove('show');
-    try {
-      await submitLead(bookingForm, 'detour');
-      bookingForm.style.display = 'none';
-      var success = document.getElementById('booking-success');
-      if (success) success.classList.add('show');
-    } catch (error) {
-      var failure = document.getElementById('booking-error');
-      if (failure) failure.classList.add('show');
-      if (button) { button.removeAttribute('disabled'); button.removeAttribute('aria-busy'); }
+  if (bookingForm) enableRequestReview(bookingForm);
+
+  function enableRequestReview(form) {
+    var button = form.querySelector('#booking-submit');
+    var review = document.createElement('section');
+    review.className = 'booking-review';
+    review.hidden = true;
+    review.innerHTML = '<h3 tabindex="-1">Review your request</h3><dl></dl><p>Your hosts will reply by email, usually within a day, to confirm what fits and agree on costs.</p><button type="button">Edit details</button>';
+    button.before(review);
+    var edit = review.querySelector('button');
+    var fields = Array.from(form.children).filter(function (node) {
+      return node.matches('.form-group, .form-row');
+    });
+    var failure = document.getElementById('booking-error');
+    var sending = false;
+
+    function showDetails() {
+      fields.forEach(function (node) { node.hidden = false; });
+      review.hidden = true;
+      button.textContent = 'Review my request';
+      if (failure) failure.classList.remove('show');
     }
-  });
+    edit.addEventListener('click', function () {
+      showDetails();
+      form.elements.name.focus();
+    });
+    showDetails();
+    // Rebuild the review if another opener prefilled different route details.
+    document.querySelectorAll('.btn-trigger-booking').forEach(function (opener) {
+      opener.addEventListener('click', function () { if (!sending) showDetails(); });
+    });
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (sending || !form.reportValidity()) return;
+      if (review.hidden) {
+        var list = review.querySelector('dl');
+        list.replaceChildren();
+        var labels = {name: 'Name', email: 'Email', arrival: 'Arriving at BOM · IST', departure: 'Departing from BOM · IST', flights: 'Flight numbers', interests: 'Your preferences'};
+        Object.entries(labels).forEach(function (entry) {
+          var value = form.elements[entry[0]].value.trim();
+          if (!value) return;
+          var term = document.createElement('dt');
+          var description = document.createElement('dd');
+          term.textContent = entry[1];
+          description.textContent = value;
+          list.append(term, description);
+        });
+        fields.forEach(function (node) { node.hidden = true; });
+        review.hidden = false;
+        button.textContent = 'Send my request';
+        review.querySelector('h3').focus();
+        return;
+      }
+
+      sending = true;
+      button.disabled = edit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      if (failure) failure.classList.remove('show');
+      try {
+        await submitLead(form, 'detour');
+        form.style.display = 'none';
+        var success = document.getElementById('booking-success');
+        if (success) success.classList.add('show');
+      } catch (error) {
+        if (failure) failure.classList.add('show');
+      } finally {
+        sending = false;
+        button.disabled = edit.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
 
   var captureForm = document.getElementById('capture-form');
   if (captureForm) captureForm.addEventListener('submit', async function (event) {

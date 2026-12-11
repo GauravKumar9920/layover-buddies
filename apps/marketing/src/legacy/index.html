@@ -531,6 +531,201 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .mobile-menu .btn-primary{margin-top:auto;justify-content:center;width:100%;}
 @media (prefers-reduced-motion:reduce){.route-rail,.mobile-menu{transition:opacity .2s ease,visibility .2s ease;}}
 .logo .detour-logo-ink,.logo .detour-logo-paper{width:148px;height:40px;object-fit:contain}.logo .detour-logo-paper{display:none}[data-theme="dark"] .logo .detour-logo-ink{display:none}[data-theme="dark"] .logo .detour-logo-paper{display:block}
+
+/* ============ EDITORIAL HOMEPAGE ============
+   The complete desktop experience, arranged around the photographs and the
+   decisions a traveller needs to make. Its tools and route data stay in place. */
+.desktop-home{--r:8px;--shadow-card:none;--btn-shadow:none;--btn-shadow-h:none;--btn-shadow-a:none;--hairline:1px;--card-bd:1px solid var(--line);--card-bd-h:var(--line-2);font-variant-numeric:tabular-nums;}
+.desktop-home .wrap{max-width:1320px;padding-inline:5%;}
+.desktop-home section{padding-block:96px 104px;scroll-margin-top:100px;}
+.desktop-home :is(h1,h2,h3){text-wrap:balance;}
+.desktop-home h2{font-weight:500;font-size:clamp(36px,4.3vw,58px);line-height:1.08;letter-spacing:-.04em;}
+.desktop-home .section-head{max-width:760px;margin-bottom:44px;}
+.desktop-home .lead{font-size:16px;line-height:1.75;max-width:58ch;text-wrap:pretty;}
+.desktop-home .eyebrow{font-size:10px;letter-spacing:.14em;}
+.desktop-home .eyebrow::before{width:18px;}
+.desktop-home .btn-primary{min-height:52px;justify-content:space-between;border-radius:4px;padding:15px 23px;font-size:14px;font-weight:600;box-shadow:none;transition:background 180ms ease,transform 160ms ease-out;}
+.desktop-home .btn-primary:hover{box-shadow:none;transform:none;}
+.desktop-home :is(.btn-primary,.btn-ghost):active{transform:scale(.97);box-shadow:none;}
+.desktop-home .btn-ghost{min-height:52px;border-radius:4px;font-size:14px;padding:14px 20px;transition:background 180ms ease,color 180ms ease,border-color 180ms ease,transform 160ms ease-out;}
+
+.desktop-home .hero{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:stretch;width:min(1320px,90%);min-height:600px;margin:34px auto 48px;padding:0;overflow:visible;border:0;}
+.desktop-home .hero-media{position:relative;grid-column:2;grid-row:1;inset:auto;min-height:600px;overflow:hidden;border-radius:5px;}
+.desktop-home .hero-media img,.desktop-home .hero-media video{object-position:48% center;}
+.desktop-home .hero-media img.kenburns{animation:none;}
+.desktop-home .hero-media::after{content:'';position:absolute;inset:60% 0 0;background:linear-gradient(transparent,rgba(12,23,25,.56));pointer-events:none;}
+.desktop-home .hero :is(.hero-scrim,.route-ghost,.scroll-cue){display:none;}
+.desktop-home .hero .coord{top:auto;bottom:22px;right:24px;max-width:38%;color:#FCF7EA;font-size:9px;letter-spacing:.11em;}
+.desktop-home .hero .wrap{grid-column:1;grid-row:1;display:flex;align-items:center;width:auto;max-width:none;margin:0;padding:24px 0 28px;}
+.desktop-home .hero-copy{max-width:640px;color:var(--ink);}
+.desktop-home .hero-eyebrow{padding:0;margin-bottom:25px;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;color:var(--mute);font-size:10px;letter-spacing:.08em;}
+.desktop-home .hero-eyebrow .pulse{width:6px;height:6px;background:var(--accent);box-shadow:none;animation:none;}
+.desktop-home .hero h1{font-size:clamp(60px,6.5vw,88px);font-weight:500;line-height:1.01;letter-spacing:-.045em;color:var(--ink);text-shadow:none;margin-bottom:23px;}
+.desktop-home .hero h1 .serif{color:var(--em);}
+.desktop-home .hero-sub{max-width:43ch;font-size:16px;line-height:1.7;color:var(--mute);margin-bottom:25px;}
+.desktop-home .hero-ctas{gap:12px;margin-bottom:10px;}
+.desktop-home .hero .btn-ghost{color:var(--ink);border-color:var(--line);}
+.desktop-home .hero .btn-ghost:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);}
+.desktop-home .hero-planning-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding-block:10px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:5px;}
+.desktop-home .trust-row{gap:7px 18px;margin-top:20px;padding-top:19px;border-top:1px solid var(--line);}
+.desktop-home .hero .chip{padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:11px;font-weight:500;color:var(--mute);}
+.desktop-home .hero .chip svg,.desktop-home .hero .chip.free svg{color:var(--accent);width:13px;height:13px;}
+.desktop-home .hero .chip.free{color:var(--ink);}
+
+.desktop-home .ticker-band{padding-block:14px;background:var(--bg);border-color:var(--line);}
+.desktop-home .ticker-item{font-size:11px;padding-inline:19px;}
+.desktop-home .ticker-item::after{content:'·';font-size:14px;margin-left:38px;color:var(--mute);}
+.desktop-home .ticker-item b{color:var(--accent);}
+.desktop-home .break-band{padding:0;}
+.desktop-home .idea-band{width:min(1320px,90%);margin:76px auto 0;}
+.desktop-home .idea-band .band{min-height:460px;border:0;border-radius:5px;}
+.desktop-home .idea-band .band-copy{padding:48px 5%;}
+.desktop-home .idea-band .band-copy h2{max-width:830px;font-size:clamp(36px,4.1vw,55px);}
+.desktop-home .idea-band .band-lead{max-width:58ch;font-size:15px;line-height:1.75;}
+.desktop-home .idea-band .route-ghost{opacity:.4;}
+.desktop-home .idea-band .band img.kenburns{animation:none;}
+.desktop-home #mumbai{background:var(--bg)!important;}
+.desktop-home .contrast-grid{grid-auto-rows:210px;gap:14px;}
+.desktop-home .ct{border:0;border-radius:5px;}
+.desktop-home .ct .ct-body{padding:24px;}
+.desktop-home .ct .num{font-size:9px;letter-spacing:.12em;}
+.desktop-home .ct h3{font-size:24px;font-weight:500;}
+.desktop-home .ct p{opacity:1;transform:none;font-size:12px;line-height:1.6;}
+.desktop-home #mumbai>.wrap>div:last-child{margin-top:30px!important;padding-top:26px;border-top:1px solid var(--line);}
+.desktop-home #mumbai>.wrap>div:last-child h3{font-family:var(--display);font-size:24px;font-weight:500;letter-spacing:-.025em;}
+.desktop-home #mumbai>.wrap>div:last-child h3 em{font-family:var(--serif);font-weight:400;color:var(--em);}
+.desktop-home #mumbai>.wrap>div:last-child p{font-size:14px;line-height:1.7;color:var(--mute);}
+
+.desktop-home #how{background:var(--panel);border-block:1px solid var(--line);}
+.desktop-home .how-grid{gap:34px;}
+.desktop-home .how-step{padding:28px 0 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;}
+.desktop-home .how-step:hover{transform:none;}
+.desktop-home .how-num{display:block;width:auto;height:auto;margin-bottom:23px;background:none;border:0;border-radius:0;box-shadow:none;font-family:var(--mono);font-size:28px;font-weight:400;line-height:1;color:var(--accent);}
+.desktop-home .how-step .mono-tag{font-size:9px;letter-spacing:.13em;color:var(--mute);}
+.desktop-home .how-step h3{font-size:23px;font-weight:500;margin-bottom:13px;}
+.desktop-home .how-step p{font-size:14px;line-height:1.75;max-width:36ch;}
+.desktop-home .flight-strip{margin-top:42px;padding:27px 0 0;gap:20px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;}
+.desktop-home .flight-strip .fs-ic{border-radius:4px;background:var(--bg);border-color:var(--line);}
+.desktop-home .flight-strip .fs-ic svg{color:var(--accent);}
+.desktop-home .flight-strip h4{font-size:19px;font-weight:500;}
+.desktop-home .flight-strip p{font-size:13px;line-height:1.75;}
+.desktop-home .flight-strip .fs-tag{border:0;border-radius:0;background:var(--bg);color:var(--mute);padding:10px 13px;font-size:9px;}
+
+.desktop-home .tickets{gap:23px;align-items:start;}
+.desktop-home .ticket{transition:transform 180ms ease-out;}
+.desktop-home .ticket:hover{transform:translateY(-3px);}
+.desktop-home .ticket:focus-visible{outline:3px solid var(--accent-2);outline-offset:5px;}
+.desktop-home .ticket-inner{border:1px solid var(--line);border-radius:6px;background:var(--panel);box-shadow:none;}
+.desktop-home .ticket-photo{height:220px;border-radius:5px 5px 0 0;}
+.desktop-home .ticket-photo .badge{top:16px;left:16px;border:0;border-radius:2px;background:var(--panel);color:var(--ink);backdrop-filter:none;font-size:9px;padding:7px 9px;}
+.desktop-home .ticket-photo .where{left:22px;bottom:18px;font-size:24px;}
+.desktop-home .ticket-main{padding:24px 22px 15px;}
+.desktop-home .ticket-head{font-size:9px;letter-spacing:.1em;margin-bottom:15px;}
+.desktop-home .ticket-main h3{font-size:22px;line-height:1.15;font-weight:500;min-height:2.3em;}
+.desktop-home .ticket-main p{font-size:13px;line-height:1.7;min-height:3.4em;}
+.desktop-home .routeline{font-size:10px;gap:6px;}
+.desktop-home .stub-stats .st .v{font-family:var(--mono);font-size:14px;font-weight:500;}
+.desktop-home .barcode{height:24px;opacity:.36;max-width:125px;}
+.desktop-home .stub-cta{min-height:44px;align-items:center;font-size:9px;letter-spacing:.02em;}
+
+.desktop-home .safety-grid{grid-template-columns:1fr 1.12fr;gap:8%;}
+.desktop-home .safety-principles{border:0;border-top:1px solid var(--line);border-radius:0;padding:25px 0 0;}
+.desktop-home .safety-principles .sp{font-size:13px;line-height:1.65;padding-block:8px;}
+.desktop-home .safety-principles .sp::before{top:9px;color:var(--accent);}
+.desktop-home .safety-list li{padding:23px 0;border-bottom:1px solid var(--line);}
+.desktop-home .safety-ic{width:40px;height:40px;border-radius:4px;background:none!important;border-color:var(--line);box-shadow:none!important;}
+.desktop-home .safety-list li .safety-ic svg{color:var(--accent);}
+.desktop-home .safety-list h3{font-size:20px;font-weight:500;}
+.desktop-home .safety-list p{font-size:13px;line-height:1.75;}
+.desktop-home .prac-grid{gap:28px;margin-bottom:38px;}
+.desktop-home .prac-card{padding:28px 0 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;}
+.desktop-home .prac-card .mono-tag{color:var(--accent);font-size:9px;}
+.desktop-home .prac-card h3{font-size:28px;font-weight:500;}
+.desktop-home .prac-card p{font-size:14px;line-height:1.75;}
+.desktop-home .prac-card .go{min-height:44px;font-size:10px;letter-spacing:.02em;}
+.desktop-home .capture-inner{border-color:var(--line);border-radius:6px;padding:34px;background:var(--panel);gap:28px;}
+.desktop-home .capture-inner h3{font-size:28px;line-height:1.1;font-weight:500;letter-spacing:-.025em;}
+.desktop-home .capture-inner p{font-size:13px;line-height:1.7;}
+.desktop-home .capture-form input{min-width:0;border-radius:4px;border-color:var(--line);background:var(--bg);}
+.desktop-home .founder{padding-block:74px 82px;}
+.desktop-home .founder-card{max-width:960px;padding:42px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none!important;box-shadow:none!important;transform:none!important;}
+.desktop-home .founder-card .stamp{top:-8px;left:0;padding:0 18px 0 0;background:var(--bg-2);color:var(--accent);border:0;border-radius:0;box-shadow:none;transform:none;font-size:10px;}
+.desktop-home .founder-card p{max-width:67ch;font-size:18px;line-height:1.8;}
+.desktop-home .founder-card .sign{font-size:30px;margin-top:28px;}
+.desktop-home #faq .wrap{display:grid;grid-template-columns:1fr 1.12fr;gap:8%;align-items:start;}
+.desktop-home #faq .section-head{margin:0!important;text-align:left!important;}
+.desktop-home #faq .section-head .eyebrow{justify-content:flex-start!important;}
+.desktop-home .faq-list{width:100%;max-width:none;gap:0;border-top:1px solid var(--line);}
+.desktop-home .faq-item{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;}
+.desktop-home .faq-item.open{border-color:var(--line);box-shadow:none;}
+.desktop-home .faq-q{padding:23px 0;font-size:20px;font-weight:500;line-height:1.3;}
+.desktop-home .faq-ico{width:24px;height:24px;border:0;}
+.desktop-home .faq-a-inner{padding:0 36px 24px 0;font-size:14px;line-height:1.75;}
+.desktop-home .final{padding:56px 5%;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-align:left;}
+.desktop-home .final .eyebrow{color:var(--accent)!important;justify-content:flex-start!important;}
+.desktop-home .final .eyebrow::before{background:var(--accent);}
+.desktop-home .final h2{max-width:850px;color:var(--ink);}
+.desktop-home .final h2 em{color:var(--em);}
+.desktop-home .final p{max-width:63ch;margin:20px 0 28px;font-size:16px;line-height:1.75;color:var(--mute);}
+.desktop-home .final .btn-primary{background:var(--accent);color:#fff;box-shadow:none;}
+.desktop-home .final .trustline{font-size:10px;letter-spacing:.04em;color:var(--mute);}
+.desktop-home .app-soon{justify-content:flex-start;margin-top:30px;padding-top:27px;border-color:var(--line);}
+.desktop-home .app-badge{color:var(--ink);border-color:var(--line);border-radius:4px;font-size:12px;padding:10px 14px;}
+.desktop-home .app-badge::after{background:var(--bg-2);color:var(--mute);border:1px solid var(--line);border-radius:2px;}
+.desktop-home .app-soon-label{font-size:11px;color:var(--mute);}
+.desktop-home .reveal{transform:translateY(12px);transition-duration:360ms;}
+.desktop-home .reveal.in{transform:none;}
+@media(hover:hover) and (pointer:fine){.desktop-home .ct:hover img{transform:scale(1.025);}.desktop-home .ticket:hover .ticket-photo img{transform:scale(1.025);}}
+@media(min-width:768px) and (max-width:1050px){
+  .desktop-home section{padding-block:74px 80px;}
+  .desktop-home .hero{gap:4%;width:91%;min-height:580px;margin-top:28px;}
+  .desktop-home .hero-media{min-height:580px;}
+  .desktop-home .hero h1{font-size:clamp(48px,5.8vw,60px);}
+  .desktop-home .hero-sub{font-size:14px;line-height:1.7;}
+  .desktop-home .hero-ctas{gap:9px;}
+  .desktop-home .hero .btn-primary{font-size:12px;padding-inline:17px;}
+  .desktop-home .hero .btn-ghost{padding-inline:13px;font-size:12px;}
+  .desktop-home .hero .chip{font-size:10px;}
+  .desktop-home .hero-eyebrow{font-size:8px;letter-spacing:.05em;}
+  .desktop-home .hero .coord{font-size:8px;right:17px;bottom:17px;}
+  .desktop-home .contrast-grid{grid-auto-rows:230px;}
+  .desktop-home .how-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+  .desktop-home .how-step h3{font-size:21px;}
+  .desktop-home .tickets{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+  .desktop-home .ticket-photo{height:220px;}
+  .desktop-home .ticket-photo .where{font-size:23px;left:20px;}
+  .desktop-home .ticket-main{padding-inline:20px;}
+  .desktop-home .ticket-main h3{font-size:21px;min-height:2.3em;}
+  .desktop-home .ticket-main p{font-size:13px;min-height:3.4em;}
+  .desktop-home .routeline{font-size:11px;gap:6px;}
+  .desktop-home .routeline .seg{min-width:8px;}
+  .desktop-home .ticket-stub{padding-inline:20px;}
+  .desktop-home .stub-stats{grid-template-columns:1.15fr 1fr .7fr;gap:8px;}
+  .desktop-home .stub-stats .st .k{font-size:12px;letter-spacing:.03em;}
+  .desktop-home .stub-stats .st .v{font-size:13px;}
+  .desktop-home .barcode{max-width:110px;}
+  .desktop-home .stub-foot{gap:10px;}
+  .desktop-home .stub-cta{font-size:10px;}
+  .desktop-home .prac-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;}
+  .desktop-home .prac-card h3{font-size:25px;}
+  .desktop-home .prac-card p{font-size:13px;}
+  .desktop-home .capture-inner{padding:28px;}
+  .desktop-home .capture-form{max-width:none;}
+}
+@media(min-width:768px) and (max-width:900px){
+  .desktop-home .safety-grid{grid-template-columns:1fr;gap:32px;}
+  .desktop-home .safety-head{max-width:650px;}
+  .desktop-home .safety-list{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .desktop-home .safety-list li:first-child{padding-top:23px;}
+  .desktop-home .safety-list li:last-child{border-bottom:1px solid var(--line);padding-bottom:23px;}
+  .desktop-home #faq .wrap{grid-template-columns:1fr;gap:30px;}
+  .desktop-home #faq .section-head{max-width:600px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .desktop-home :is(.reveal,.reveal.in){opacity:1;transform:none;transition:none;}
+  .desktop-home :is(.btn-primary,.btn-ghost,.ticket,.card,.ct img,.ticket-photo img){transition:none;}
+  .desktop-home :is(.card:hover,.ticket:hover,.ct:hover img,.ticket:hover .ticket-photo img){transform:none;}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-54QYM83DKF"></script>
 <script>
@@ -613,13 +808,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   <div class="wrap">
     <div class="hero-copy">
       <span class="hero-eyebrow"><span class="pulse"></span> Mumbai first · free in early access</span>
-      <h1>Your layover is a <span class="serif">city</span> you haven't met yet.</h1>
+      <h1>Meet <span class="serif">Mumbai.</span><br>Make your flight.</h1>
       <p class="hero-sub">Explore with Gaurav and his co-founder, with a personal route planned around your flight and return timing.</p>
       <div class="hero-ctas">
-        <button class="btn-primary btn-trigger-booking">Request a Detour
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
-        <a class="btn-ghost" href="#how">See how it works</a>
+        <a class="btn-primary" href="guides/can-i-leave-mumbai-airport.html">Check my layover ↗</a>
+        <button class="btn-ghost btn-trigger-booking">Request a Detour</button>
       </div>
+      <a class="hero-planning-link" href="#how">See how it works ↓</a>
       <div class="trust-row">
         <span class="chip free"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z"/></svg> Free in early access</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Hosted by the founders</span>
@@ -744,7 +939,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <p class="lead">Not fixed packages — boarding passes for a day your hosts might build, shaped to your hours and what you're into. Tap a ticket for the full timeline.</p>
     </div>
     <div class="tickets">
-      <div class="ticket reveal" data-route="0">
+      <div class="ticket reveal" data-route="0" role="button" tabindex="0" aria-label="View timeline: First-time Mumbai classic" aria-haspopup="dialog" aria-controls="route-modal">
         <div class="ticket-inner">
           <div class="ticket-photo"><img src="images/gallery-gateway.jpg" alt="Gateway of India on the South Mumbai waterfront" loading="lazy"><span class="badge">The postcard</span><span class="where">Marine Drive sunset</span></div>
           <div class="ticket-main">
@@ -765,7 +960,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         </div>
       </div>
 
-      <div class="ticket reveal" data-route="1">
+      <div class="ticket reveal" data-route="1" role="button" tabindex="0" aria-label="View timeline: Where Mumbaikars actually go" aria-haspopup="dialog" aria-controls="route-modal">
         <div class="ticket-inner">
           <div class="ticket-photo"><img src="images/gallery-dharavi.jpg" alt="Everyday neighbourhood life in Mumbai" loading="lazy"><span class="badge">Hyper-local</span><span class="where">Sunday like a local</span></div>
           <div class="ticket-main">
@@ -786,7 +981,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         </div>
       </div>
 
-      <div class="ticket reveal" data-route="2">
+      <div class="ticket reveal" data-route="2" role="button" tabindex="0" aria-label="View timeline: Colonial Bombay, stuck in 1932" aria-haspopup="dialog" aria-controls="route-modal">
         <div class="ticket-inner">
           <div class="ticket-photo"><img src="images/gallery-cst.jpg" alt="Victorian Gothic architecture of CSMT station, Mumbai" loading="lazy"><span class="badge">Old Bombay</span><span class="where">Irani cafés &amp; stone</span></div>
           <div class="ticket-main">
@@ -1032,7 +1227,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 
 <!-- ROUTE MODAL -->
-<div id="route-modal" class="modal-overlay" aria-hidden="true" role="dialog">
+<div id="route-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="route-modal-title">
   <div class="modal-card drawer-card">
     <button class="modal-close" id="close-route" aria-label="Close route details">&times;</button>
     <div class="modal-header">
@@ -1161,6 +1356,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   const rtC=document.getElementById('route-timeline-container');
   const rB=document.getElementById('route-modal-badge'),rT=document.getElementById('route-modal-title'),rD=document.getElementById('route-modal-desc');
   document.querySelectorAll('.ticket').forEach((card)=>{
+    card.addEventListener('keydown',(event)=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();card.click();}
+    });
     card.addEventListener('click',()=>{
       const data=routeData[card.getAttribute('data-route')];if(!data)return;
       rB.textContent=data.badge;rT.textContent=data.title;rD.textContent=data.desc;

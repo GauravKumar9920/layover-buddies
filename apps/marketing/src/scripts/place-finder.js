@@ -1,4 +1,4 @@
-import { REGIONS, optionFor } from '../lib/layover.mjs';
+import { REGIONS, optionFor, formatDuration } from '../lib/layover.mjs';
 
 // Place directory: theme and time filters, plus a lazily loaded map.
 const finder = document.querySelector('[data-place-finder]');
@@ -19,13 +19,34 @@ if (finder) {
 
   const params = new URLSearchParams(location.search);
   if (chips.some((chip) => chip.dataset.theme === params.get('theme'))) theme = params.get('theme');
-  if (params.has('outside')) outside = optionFor(Number(params.get('outside')));
+  const linkedMinutes = Number(params.get('outside'));
+  const fromChecker = Number.isInteger(linkedMinutes) && linkedMinutes > 0 && linkedMinutes <= 72 * 60;
+  let exactWindow = fromChecker;
+  if (fromChecker) {
+    outside = optionFor(linkedMinutes);
+    const main = finder.closest('main');
+    main.classList.add('timed-directory');
+    const controls = finder.querySelector('.finder-controls');
+    const filters = document.createElement('details');
+    const toggle = document.createElement('summary');
+    toggle.textContent = 'Change time or filter by interest';
+    controls.before(filters);
+    filters.append(toggle, controls);
+    const context = main.querySelector('.city-context');
+    // Put the actual matches before the editorial collections and the map.
+    context.before(mapNode.closest('.place-map-wrap'), main.querySelector('.explore-discovery'), main.querySelector('.directory-intro'));
+    main.querySelector('.opening .lead').textContent = 'Choose a field note to see visit times and the route back to the airport.';
+  }
   select.value = String(outside);
 
   const matches = (themes, region) =>
     (!theme || themes.includes(theme)) && (outside === 0 || (outside > 1 && comfortable[region] <= outside));
 
   function apply(updateUrl) {
+    if (fromChecker) {
+      const heading = finder.closest('main').querySelector('.opening h1');
+      heading.textContent = exactWindow ? `Places for your ${formatDuration(linkedMinutes)} outside` : 'Places for your layover';
+    }
     chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.theme === theme)));
     let shown = 0;
     cards.forEach((card) => {
@@ -44,13 +65,13 @@ if (finder) {
       const next = new URL(location.href);
       theme ? next.searchParams.set('theme', theme) : next.searchParams.delete('theme');
       next.searchParams.delete('outside');
-      if (outside) next.searchParams.set('outside', String(outside === 1 ? 60 : outside));
+      if (outside) next.searchParams.set('outside', String(exactWindow ? linkedMinutes : outside === 1 ? 60 : outside));
       history.replaceState(null, '', next);
     }
   }
 
   chips.forEach((chip) => chip.addEventListener('click', () => { theme = chip.dataset.theme; apply(true); }));
-  select.addEventListener('change', () => { outside = Number(select.value); apply(true); });
+  select.addEventListener('change', () => { exactWindow = false; outside = Number(select.value); apply(true); });
   apply(false);
 
   // Leaflet (and its tiles) only load once the map is about to scroll into view.
