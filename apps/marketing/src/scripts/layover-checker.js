@@ -8,11 +8,12 @@ if (root) {
   const empty = root.querySelector('[data-result-empty]');
   const body = root.querySelector('[data-result-body]');
   const places = JSON.parse(root.dataset.places);
-  const storageKey = 'detour-layover-check';
+  const storageKey = 'detour-layover-check-v2';
   const $ = (name) => root.querySelector(`[data-result-${name}]`);
   let checked = false;
 
   const verdicts = {
+    unsure: ['Check your entry status first.', (o) => `If you can enter India, your estimated time outside the airport is ${o}. Check the entry guide before choosing a route.`],
     visa: ['You’ll need a visa first.', 'Without an Indian visa or e-Visa, you stay airside, even for an hour. If there’s time before you fly, the e-Visa is applied for online, in advance. Here’s what your window would allow with one.'],
     stay: ['Stay airside this time.', (o) => `After immigration on the way out and the buffer on the way back, you’d have ${o} outside, and most of it would be spent in a car. Eat well, rest, and save Mumbai for a longer stop.`],
     night: ['Mumbai will mostly be asleep.', (o) => `You’d have ${o} outside, but almost all of it falls between 9 pm and 7 am, when most places are closed or dark. The overnight guide covers how to use a night layover well, including when to simply rest.`],
@@ -54,6 +55,8 @@ if (root) {
     const input = values();
     const plan = planLayover(input);
     if (plan.error) {
+      empty.hidden = false;
+      body.hidden = true;
       error.textContent = plan.error;
       error.hidden = false;
       return;
@@ -84,7 +87,9 @@ if (root) {
     row(plan.returnBy, 'Back at the airport by', `${formatDuration(plan.back)} before you fly`);
     row(plan.returnBy + plan.back, 'Take off');
 
+    const needsEntryCheck = ['unsure', 'visa'].includes(plan.verdict);
     const regions = $('regions');
+    regions.hidden = needsEntryCheck;
     regions.replaceChildren();
     plan.regions.forEach((region) => {
       const name = document.createElement('span');
@@ -106,7 +111,7 @@ if (root) {
     const fitting = plan.regions.filter((region) => region.fit === 'comfortable').map((region) => region.key);
     const pick = fitting.at(-1) || plan.regions.find((region) => region.fit === 'tight')?.key;
     const box = $('places');
-    box.hidden = !pick;
+    box.hidden = needsEntryCheck || !pick;
     if (pick) {
       const list = box.querySelector('ul');
       list.replaceChildren();
@@ -122,10 +127,28 @@ if (root) {
     }
 
     const cta = $('cta');
-    cta.hidden = ['visa', 'stay', 'night'].includes(plan.verdict);
+    cta.hidden = ['unsure', 'visa', 'stay', 'night'].includes(plan.verdict);
     cta.href = `/?arrive=${encodeURIComponent(input.arrival)}&depart=${encodeURIComponent(input.departure)}#board`;
+    const requestedPlace = new URLSearchParams(location.search).get('place');
+    const place = places.find(candidate => candidate.slug === requestedPlace);
+    const region = place && plan.regions.find(candidate => candidate.key === place.region);
+    if (region && !needsEntryCheck) {
+      const messages = {
+        comfortable: `${place.name} is within the estimated travel window.`,
+        tight: `${place.name} would be a tight fit. Choose a closer stop if your flight or traffic runs late.`,
+        no: `${place.name} is beyond this window. Leave it for a longer layover.`,
+      };
+      item(notes, messages[region.fit]);
+      notes.hidden = false;
+    }
+    if (region && region.fit !== 'no') {
+      const requestUrl = new URL(cta.href);
+      requestUrl.searchParams.set('place', requestedPlace);
+      cta.href = requestUrl.href;
+    }
     const totalHours = plan.total / 60;
-    const guide = plan.verdict === 'visa' ? ['/guides/mumbai-layover-visa', 'Read the visa guide →']
+    const guide = needsEntryCheck ? ['/guides/mumbai-layover-visa', 'Read the visa guide →']
+      : plan.verdict === 'stay' ? ['/guides/mumbai-airport-transit-layover', 'Explore your time at the airport →']
       : plan.outside > 0 && plan.daylight < plan.outside / 2 ? ['/guides/overnight-layover-mumbai', 'Read the overnight guide →']
       : totalHours < 7 ? ['/guides/short-layover-mumbai', 'Read the short-layover guide →']
       : totalHours < 10 ? ['/guides/8-hour-layover-mumbai', 'Read the 8-hour plan →']

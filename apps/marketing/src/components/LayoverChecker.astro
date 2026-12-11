@@ -29,9 +29,10 @@ const hours = (minutes: number) => minutes % 60 ? `${Math.floor(minutes / 60)}½
           <label class="choice"><input type="radio" name="bags" value="collect"><span>I need to collect them</span></label>
         </fieldset>
         <fieldset><legend>Can you enter India on this trip?</legend>
-          <label class="choice"><input type="radio" name="visa" value="visa" checked><span>Yes, I have a visa or e-Visa</span></label>
+          <label class="choice"><input type="radio" name="visa" value="visa" required><span>Yes, I have a visa or e-Visa</span></label>
           <label class="choice"><input type="radio" name="visa" value="citizen"><span>Yes, I’m an Indian citizen or OCI cardholder</span></label>
           <label class="choice"><input type="radio" name="visa" value="no"><span>Not yet</span></label>
+          <label class="choice"><input type="radio" name="visa" value="unsure"><span>I’m not sure</span></label>
         </fieldset>
         <p class="checker-error" data-checker-error role="alert" hidden></p>
         <button class="button" type="submit">Check my layover</button>

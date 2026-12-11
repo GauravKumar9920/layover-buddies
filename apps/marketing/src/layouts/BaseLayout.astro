@@ -38,10 +38,10 @@ const serializedStructuredData = serializeJsonLd(structuredData);
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme}>
+<html lang="en" data-theme={theme} data-fonts="brand">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>{page.title}</title>
     <meta name="description" content={page.description}>
     <link rel="canonical" href={canonical}>
@@ -63,6 +63,8 @@ const serializedStructuredData = serializeJsonLd(structuredData);
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
     <link rel="icon" type="image/svg+xml" href="/brand/detour-mark.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href={assetUrl('/assets/brand.css')}>
     <meta name="detour-ga-id" content={measurementId}>
     <meta name="detour-lead-endpoint" content={leadEndpoint}>
@@ -72,8 +74,8 @@ const serializedStructuredData = serializeJsonLd(structuredData);
     {bingVerification && <meta name="msvalidate.01" content={bingVerification}>}
     <script type="application/ld+json" set:html={serializedStructuredData}></script>
     <style is:inline>
-      @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-display:optional;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
-      @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:optional;src:url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2')}
+      @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
+      @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2')}
       @font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:optional;src:url('/fonts/dm-mono-latin.woff2') format('woff2')}
       @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:optional;src:url('/fonts/instrument-serif-italic-latin.woff2') format('woff2')}
     </style>
@@ -81,6 +83,7 @@ const serializedStructuredData = serializeJsonLd(structuredData);
     <link rel="stylesheet" href={assetUrl('/assets/site-navigation.css')}>
     <link rel="stylesheet" href={assetUrl('/assets/content-discovery.css')}>
     <link rel="stylesheet" href={assetUrl('/assets/page-context.css')}>
+    <link rel="stylesheet" href={assetUrl('/assets/editorial.css')}>
     <script is:inline>
       try { const saved = localStorage.getItem('detour-theme'); if (saved) document.documentElement.setAttribute('data-theme', saved); } catch {}
     </script>
@@ -99,19 +102,5 @@ const serializedStructuredData = serializeJsonLd(structuredData);
     {accountsEnabled && <script is:inline src={assetUrl('/assets/account-lite.js')} defer></script>}
     <script is:inline src={assetUrl('/assets/booking.js')} defer></script>
     <script is:inline src={assetUrl('/assets/site-navigation.js')} defer></script>
-    <script is:inline>
-      (() => {
-        let applied = false;
-        const applyBrandFonts = () => {
-          if (applied) return;
-          applied = true;
-          document.documentElement.dataset.fonts = 'brand';
-        };
-        for (const event of ['pointerdown', 'touchstart', 'keydown', 'scroll']) {
-          addEventListener(event, applyBrandFonts, { once: true, passive: true });
-        }
-        setTimeout(applyBrandFonts, 8000);
-      })();
-    </script>
   </body>
 </html>
