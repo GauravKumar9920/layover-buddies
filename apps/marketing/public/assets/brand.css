@@ -12,6 +12,8 @@
 .desktop-home footer .logo .detour-logo-paper{display:block}
 [data-account-link][hidden]{display:none!important}
 
+/* Inactive legacy dialogs must stay out of the keyboard tab order. */
+.modal-overlay[aria-hidden="true"]{visibility:hidden}
 #booking-form [hidden]{display:none!important}
 .booking-review dl{margin:1rem 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.65rem 1rem}
 .booking-review dt{font-weight:600}
