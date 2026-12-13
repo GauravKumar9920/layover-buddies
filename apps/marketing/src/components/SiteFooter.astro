@@ -35,7 +35,7 @@ const groups = [
 ---
 <footer class="site-footer" data-site-footer>
   <div class="site-footer-inner">
-    <div class="site-footer-opening"><div><span class="site-footer-eyebrow">A LITTLE ROOM TO WANDER</span><p>A few hours.<br>A whole other <em>story.</em></p></div><a class="site-cta btn-trigger-booking" href="/#board" data-site-inquiry>Plan a Detour<span aria-hidden="true">↗</span></a></div>
+    <div class="site-footer-opening"><div><span class="site-footer-eyebrow">A LITTLE ROOM TO WANDER</span><p>A few hours.<br>A whole other <em>story.</em></p></div><a class="site-cta btn-trigger-booking" href="/#board" data-site-inquiry>Request a Detour<span aria-hidden="true">↗</span></a></div>
     <div class="site-footer-grid">
       <div class="site-footer-brand"><a href="/" aria-label="Detour home"><img class="site-logo-ink" src="/brand/detour-logo.svg" width="148" height="40" alt="Detour" /><img class="site-logo-paper" src="/brand/detour-logo-light.svg" width="148" height="40" alt="" aria-hidden="true" /></a><p>Mumbai layovers, planned around your flight. Hosted by Gaurav and his co-founder.</p><a class="site-footer-email" href="mailto:admin@detourtrips.com">admin@detourtrips.com</a><a href="https://www.instagram.com/detour_trips/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></div>
       {groups.map(group => <nav class="site-footer-group" aria-label={`${group.label} footer links`}><h2>{group.label}</h2><ul>{group.links.map(link => <li><a href={link.href} aria-current={link.href === route ? 'page' : undefined}>{link.label}</a></li>)}</ul></nav>)}

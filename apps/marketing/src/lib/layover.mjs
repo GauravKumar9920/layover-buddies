@@ -53,6 +53,7 @@ export function planLayover({ arrival, departure, bags, onward, visa }) {
   const total = fly - land;
   if (total <= 0) return { error: 'Your departure needs to be after your arrival. Check the date for an overnight layover.' };
   if (total > 72 * 60) return { error: 'That’s more than three days. For a stay this long, you have time to plan the city properly; start with the complete guide.' };
+  if (!['visa', 'citizen', 'no', 'unsure'].includes(visa)) return { error: 'Choose your entry status, including “I’m not sure” if you need to check.' };
   const exit = bags ? EXIT_MINUTES.bags : EXIT_MINUTES.carryOn;
   const back = onward === 'domestic' ? RETURN_MINUTES.domestic : RETURN_MINUTES.international;
   const leave = land + exit;
@@ -67,7 +68,7 @@ export function planLayover({ arrival, departure, bags, onward, visa }) {
   const best = regions.filter((region) => region.fit === 'comfortable').at(-1) || regions.find((region) => region.fit === 'tight');
   return {
     total, exit, back, leave, returnBy, outside, effective, daylight, regions, visa,
-    verdict: visa === 'no' ? 'visa' : night ? 'night' : !best ? 'stay' : best.fit === 'tight' ? 'tight' : best.key,
+    verdict: visa === 'unsure' ? 'unsure' : visa === 'no' ? 'visa' : night ? 'night' : !best ? 'stay' : best.fit === 'tight' ? 'tight' : best.key,
     monsoon: [6, 7, 8, 9].includes(new Date((land + 330) * 60000).getUTCMonth() + 1),
   };
 }

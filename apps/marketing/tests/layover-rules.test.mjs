@@ -29,6 +29,14 @@ test('a night window is not sold as sightseeing time', () => {
   assert.ok(evening.effective < evening.outside);
 });
 
+test('entry status must be explicit and an uncertain answer only gives a conditional estimate', () => {
+  const arrive = '2027-02-10T07:00', depart = '2027-02-10T19:00';
+  assert.ok(plan(arrive, depart, { visa: null }).error);
+  const conditional = plan(arrive, depart, { visa: 'unsure' });
+  assert.equal(conditional.verdict, 'unsure');
+  assert.equal(conditional.outside, 480);
+});
+
 test('visa, domestic buffer, monsoon and invalid input', () => {
   assert.equal(plan('2026-07-14T09:30', '2026-07-14T19:30', { visa: 'no' }).verdict, 'visa');
   assert.equal(plan('2026-07-14T09:30', '2026-07-14T19:30').monsoon, true);
