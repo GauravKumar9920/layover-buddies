@@ -28,7 +28,7 @@
     "security:dependencies": "node scripts/test-audit-dependencies.mjs && node scripts/audit-dependencies.mjs"
   },
   "devDependencies": {
-    "turbo": "^2.11.11"
+    "turbo": "^2.11.17"
   },
   "engines": {
     "node": "^22.23.4 || ^24.0.0 || >=26.0.0",
